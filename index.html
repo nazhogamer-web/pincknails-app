@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#c96f91"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="default"><meta name="apple-mobile-web-app-title" content="Pinck Nails">
+<link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icons/icon-192.png"><link rel="stylesheet" href="style.css">
+<title>Pinck Nails · Agenda</title>
+</head>
+<body>
+<header class="topbar"><div class="brand"><span class="brand-mark">✿</span><div><b>Pinck Nails</b><small>AGENDA DE CLIENTAS</small></div></div><button class="icon-btn" id="todayBtn" title="Ir a hoy">Hoy</button></header>
+<main id="app" class="app">
+<section id="homeView" class="view active">
+<div class="welcome"><p class="eyebrow" id="todayDate"></p><h1>Hola, bonita <span>♡</span></h1><p class="muted">Tu día, organizado con cariño.</p></div>
+<div class="summary-grid"><article class="summary-card"><span>HORAS DE HOY</span><strong id="todayCount">0</strong><small>citas agendadas</small></article><article class="summary-card next-card"><span>PRÓXIMA CITA</span><strong id="nextTime">—</strong><small id="nextName">No tienes próximas citas</small></article></div>
+<button class="primary big" id="newApptBtn">＋ AGENDAR CLIENTA</button>
+<div class="section-heading"><h2>Citas de hoy</h2><button class="text-btn" data-go="calendar">Ver calendario →</button></div><div id="todayList" class="appointment-list"></div>
+<div class="quick-links"><button data-go="clients"><span>♡</span><b>Mis clientas</b><small>Fichas e historial</small></button><button data-go="stats"><span>₊˚</span><b>Ingresos</b><small>Resumen del negocio</small></button></div>
+</section>
+<section id="calendarView" class="view"><div class="page-title"><div><p class="eyebrow">ORGANIZA TU SEMANA</p><h1>Calendario</h1></div><button class="primary compact" id="calendarAdd">＋ Cita</button></div>
+<div class="calendar-controls"><button class="icon-btn" id="prevPeriod">‹</button><strong id="periodLabel"></strong><button class="icon-btn" id="nextPeriod">›</button></div><div class="view-switch"><button data-cal="month" class="selected">Mes</button><button data-cal="week">Semana</button><button data-cal="day">Día</button></div>
+<div id="calendarGrid" class="calendar-grid"></div><div class="section-heading"><h2 id="selectedDayLabel">Citas del día</h2><span class="muted" id="selectedDayCount"></span></div><div id="dayList" class="appointment-list"></div>
+</section>
+<section id="clientsView" class="view"><div class="page-title"><div><p class="eyebrow">TUS CONTACTOS</p><h1>Clientas</h1></div><button class="primary compact" id="clientAdd">＋ Nueva</button></div><label class="search-box">⌕ <input id="clientSearch" placeholder="Buscar nombre o teléfono" autocomplete="off"></label><div id="clientsList" class="client-list"></div></section>
+<section id="statsView" class="view"><div class="page-title"><div><p class="eyebrow">RESUMEN DEL NEGOCIO</p><h1>Ingresos</h1></div></div><div class="stats-period"><button data-stat="day" class="selected">Hoy</button><button data-stat="week">Semana</button><button data-stat="month">Mes</button></div><div class="income-card"><span>INGRESOS REGISTRADOS</span><strong id="incomeTotal">$0</strong><small id="incomeSubtitle">Citas atendidas</small></div><div class="summary-grid stat-small"><article class="summary-card"><span>ATENDIDAS</span><strong id="servedCount">0</strong></article><article class="summary-card"><span>ABONOS PENDIENTES</span><strong id="pendingAmount">$0</strong></article></div><div class="section-heading"><h2>Servicios más realizados</h2></div><div id="serviceStats" class="service-stats"></div></section>
+<section id="settingsView" class="view"><div class="page-title"><div><p class="eyebrow">DATOS Y PREFERENCIAS</p><h1>Ajustes</h1></div></div><div class="settings-card"><h2>Respaldo de datos</h2><p>Guarda una copia de tus citas y clientas. El archivo se puede conservar en Archivos o iCloud Drive.</p><button class="secondary full" id="backupBtn">Descargar copia JSON</button><button class="secondary full" id="csvBtn">Exportar citas CSV</button><label class="secondary full file-label">Restaurar copia JSON<input type="file" id="restoreInput" accept="application/json,.json"></label><p class="small-note">Al restaurar, los datos actuales se reemplazarán. Haz una copia antes.</p></div><div class="settings-card"><h2>Acerca de Pinck Nails</h2><p>Agenda privada que guarda la información en este dispositivo.</p><div class="notice">⚠️ Los datos se guardan en este navegador. Si borras los datos de Safari o cambias de iPhone, podrían perderse. Realiza respaldos frecuentes.</div><button class="danger-outline full" id="clearDataBtn">Borrar todos los datos</button></div></section>
+</main>
+<nav class="bottom-nav"><button class="nav-item active" data-go="home"><span>⌂</span><small>Inicio</small></button><button class="nav-item" data-go="calendar"><span>▦</span><small>Calendario</small></button><button class="nav-item" data-go="clients"><span>♡</span><small>Clientas</small></button><button class="nav-item" data-go="stats"><span>₊</span><small>Ingresos</small></button><button class="nav-item" data-go="settings"><span>⚙</span><small>Ajustes</small></button></nav>
+<div class="modal-backdrop" id="modalBackdrop" hidden><section class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><h2 id="modalTitle">Agendar clienta</h2><button class="icon-btn" id="closeModal" aria-label="Cerrar">×</button></div><div id="modalContent"></div></section></div><div class="toast" id="toast" role="status"></div>
+<script src="app.js"></script>
+</body></html>
